@@ -1,23 +1,23 @@
 {
-  "version": "3.0.47-alpha.20261127170710+774d3dc",
-  "notes": "Alpha release version 3.0.47-alpha.20261127170710+774d3dc",
-  "pub_date": "2026-11-27T17:31:44Z",
+  "version": "3.0.48-alpha.20261128130316+14c83bc",
+  "notes": "Alpha release version 3.0.48-alpha.20261128130316+14c83bc",
+  "pub_date": "2026-11-28T13:27:05Z",
   "platforms": {
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSS004cEI4QmpVVUw5LzZiaUhDdWJlOWVmZGUzQW1sZ2M0M3dvVk9HYUFObGt5NXg5aDdKSE9VdTVXTTZkMlpJNkI2R2JxOE5uYzg1K2dSb3RXdjRXZ0JmaDBKNHdGZ3dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzk5OTk2CWZpbGU6RHVwbGljYXRvciBBbHBoYV8zLjAuNDdfYW1kNjQuQXBwSW1hZ2UKWGVkbFIyTG9lZUl2VC93OFdZR1hBYlF2VURjU3hRMUcvVFU3RlJVVmp5MjRqU1p1VEgvaEtoUUVBa3dRRTFjYzNoRnJtYnVwMkZYdCtiUmtsU3h3RFE9PQo=",
-      "url": "https://github.com/muarf/dupli-electron-caddy/releases/download/v3.0.47-alpha.20261127170710/Duplicator.Alpha_3.0.47_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSS004cEI4QmpVVUhKaEJpZUpGTkFxYlZaQzRPVzM5aUE5R29ZT0lRV3Flbml3RWRMNURsbFhYZVJyZHc5a2QzNS9jVGc2MmgwRld5QnozbUpKa1RjUlhYbnlkRXVtYWdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODcxODc5CWZpbGU6RHVwbGljYXRvciBBbHBoYV8zLjAuNDhfYW1kNjQuQXBwSW1hZ2UKYkswYXZZeTU0UExhaC9HUEt1MElsdlVZbUNlNFVIOXVZeTJCZ1Nmc2lsYzZuOVg4bVppQzN3cExVd0k1NXJaQzRYdDBXdmVNRjZzTmZhSlJ5UE9JQVE9PQo=",
+      "url": "https://github.com/muarf/dupli-electron-caddy/releases/download/v3.0.48-alpha.20261128130316/Duplicator.Alpha_3.0.48_amd64.AppImage"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSS004cEI4QmpVVUJNeWFPb25lclZ6MTNzT3dIRFplZWg2dGRQM005a1lwT1Z0NnBpMjh1enpFY1dCckZpdGVxbVdjMlcwZXNPM0dWSHcvZlpsc2E2K3ByRlJKcWE3VkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODAwNjU4CWZpbGU6RHVwbGljYXRvciBBbHBoYV8zLjAuNDdfeDY0LXNldHVwLmV4ZQpmUjY5cmp5RDVpZ3MzQXhLZVBkMW00aURSK3ZFTGFhYSszZkt4YVJxR2R2WkxpV1QrWlY0SmNKbmU2a2hZNXNPUjd0K1BGOS9POTBoenJyRFEwM3REdz09Cg==",
-      "url": "https://github.com/muarf/dupli-electron-caddy/releases/download/v3.0.47-alpha.20261127170710/Duplicator.Alpha_3.0.47_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSS004cEI4QmpVVUcyTzMvWUNkU2N2ejhUajJXcmhrc2N5UWpoK3h3dVFUdkZnUm1TWVVtcUx5cDNLWVZhalJNVnZpQW41MGhRUUhXNHlwZHlRUlh5VU1kREJycnZZZFFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODcyMzQ2CWZpbGU6RHVwbGljYXRvciBBbHBoYV8zLjAuNDhfeDY0LXNldHVwLmV4ZQoyNUVFL1NKNHBsanNSK3hDWERmaFgyUFdPQTdXMWtqajhCU282Q0hoWWZDeGtLT0dHcStCUEVycjdGOU5zcTU1bHh6MGpYcXVEajRJbzVlV3dRVWFCQT09Cg==",
+      "url": "https://github.com/muarf/dupli-electron-caddy/releases/download/v3.0.48-alpha.20261128130316/Duplicator.Alpha_3.0.48_x64-setup.exe"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSS004cEI4QmpVVUZSQ2d3b2szN1k5cVROVGRENzI1M091aEhvMSt5SHVaeDRuRmd4LzRleHVjYjhId3REaktmS1RZSU92UVNuQ1VkamR3aUdBUUJJVjJoRnhuOWhLdEFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODAwMTA5CWZpbGU6RHVwbGljYXRvciBBbHBoYS5hcHAudGFyLmd6Ci9xNXFvM2U1VkVGUmZYOVBndXpMaENlWmVFZnVFRXB6SlFCT2FvOUhVTjFNT29rUjF0eGI5eDBwM2lEMHluNE5ZaEp5a1BJYlJqR0xrQ01KR3dxWEF3PT0K",
-      "url": "https://github.com/muarf/dupli-electron-caddy/releases/download/v3.0.47-alpha.20261127170710/Duplicator.Alpha.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSS004cEI4QmpVVUhqZGRWN2RNRWNxMEo0VUh2MXptd0lLbTE3Y3V5ZEplck9ad3BaQ1ZtMjUzVWMxUlJqdGFhUzZjNU1pYUpkYkQzRDlBTG1ISDMvaDltb1NJUzF4RWdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODcxOTAzCWZpbGU6RHVwbGljYXRvciBBbHBoYS5hcHAudGFyLmd6ClFhMFcyUzZZZ2lCWG80SkFZenIySkF0S0dUaVNSa25lOHNxMGVlZGYwanYxdlQrNlcweWpNcGgvajVLWUlyZzZtWkNrL1VrVkxHMmg4OU9WOWVCZEJ3PT0K",
+      "url": "https://github.com/muarf/dupli-electron-caddy/releases/download/v3.0.48-alpha.20261128130316/Duplicator.Alpha.app.tar.gz"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSS004cEI4QmpVVUZSQ2d3b2szN1k5cVROVGRENzI1M091aEhvMSt5SHVaeDRuRmd4LzRleHVjYjhId3REaktmS1RZSU92UVNuQ1VkamR3aUdBUUJJVjJoRnhuOWhLdEFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODAwMTA5CWZpbGU6RHVwbGljYXRvciBBbHBoYS5hcHAudGFyLmd6Ci9xNXFvM2U1VkVGUmZYOVBndXpMaENlWmVFZnVFRXB6SlFCT2FvOUhVTjFNT29rUjF0eGI5eDBwM2lEMHluNE5ZaEp5a1BJYlJqR0xrQ01KR3dxWEF3PT0K",
-      "url": "https://github.com/muarf/dupli-electron-caddy/releases/download/v3.0.47-alpha.20261127170710/Duplicator.Alpha.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSS004cEI4QmpVVUhqZGRWN2RNRWNxMEo0VUh2MXptd0lLbTE3Y3V5ZEplck9ad3BaQ1ZtMjUzVWMxUlJqdGFhUzZjNU1pYUpkYkQzRDlBTG1ISDMvaDltb1NJUzF4RWdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODcxOTAzCWZpbGU6RHVwbGljYXRvciBBbHBoYS5hcHAudGFyLmd6ClFhMFcyUzZZZ2lCWG80SkFZenIySkF0S0dUaVNSa25lOHNxMGVlZGYwanYxdlQrNlcweWpNcGgvajVLWUlyZzZtWkNrL1VrVkxHMmg4OU9WOWVCZEJ3PT0K",
+      "url": "https://github.com/muarf/dupli-electron-caddy/releases/download/v3.0.48-alpha.20261128130316/Duplicator.Alpha.app.tar.gz"
     }
   }
 }
