@@ -3,7 +3,7 @@
 #global-task-manager {
     position: fixed;
     bottom: 60px; /* Au-dessus du footer */
-    right: 20px;
+    left: 20px;
     width: 350px;
     background: #fff;
     border: 1px solid #ddd;
@@ -92,7 +92,12 @@
 <div id="global-task-manager">
     <div class="task-manager-header" onclick="toggleTaskManager()">
         <span><i class="fa fa-tasks"></i><?php _e("global_task_manager.title", [], false); ?><span id="task-manager-count">0</span>)</span>
-        <i id="task-manager-toggle-icon" class="fa fa-chevron-down"></i>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="btn btn-default btn-xs" onclick="deleteAllJobs(event)" title="Tout effacer" style="padding: 1px 6px; font-size: 11px;">
+                <i class="fa fa-trash"></i> Tout effacer
+            </button>
+            <i id="task-manager-toggle-icon" class="fa fa-chevron-down"></i>
+        </div>
     </div>
     <div class="task-manager-body" id="task-manager-body">
         <!-- Les tâches seront injectées ici par JS -->

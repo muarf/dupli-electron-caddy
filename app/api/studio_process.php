@@ -78,7 +78,7 @@ if (!$uploadedFile && isset($_POST['studio_temp_file']) && !empty($_POST['studio
 
 if (!$uploadedFile) {
     // --- Récupérer le fichier uploadé (sauf pour certaines actions) ---
-    if (!in_array($action, ['organize_pages', 'merge', 'riso_pdf', 'montage_libre', 'crop_pdf', 'modification', 'upload_font', 'list_fonts', 'recognize_font', 'passthrough_pdf', 'download_google_font', 'ocr_status', 'analyze_ink_status', 'task_status', 'get_active_jobs', 'delete_job'])) {
+    if (!in_array($action, ['organize_pages', 'merge', 'riso_pdf', 'montage_libre', 'crop_pdf', 'modification', 'upload_font', 'list_fonts', 'recognize_font', 'passthrough_pdf', 'download_google_font', 'ocr_status', 'analyze_ink_status', 'task_status', 'get_active_jobs', 'delete_job', 'delete_all_jobs'])) {
         if (!isset($_FILES['file']) || $_FILES['file']['error'] !== UPLOAD_ERR_OK) {
             echo json_encode(['success' => false, 'errors' => [__('studio.no_valid_file')]]);
             exit;
@@ -1412,6 +1412,14 @@ if ($action === 'delete_job') {
         foreach (glob($tmpBase . $jobId . '*') as $f) {
             @unlink($f);
         }
+    }
+    echo json_encode(['success' => true]);
+    exit;
+}
+
+if ($action === 'delete_all_jobs') {
+    foreach (glob($tmpBase . '{ocr_job_,task_stu_}*', GLOB_BRACE) as $f) {
+        @unlink($f);
     }
     echo json_encode(['success' => true]);
     exit;

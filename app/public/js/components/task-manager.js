@@ -221,6 +221,25 @@
         }
     };
 
+    window.deleteAllJobs = async function (e) {
+        if (e) e.stopPropagation();
+        try {
+            const fd = new FormData();
+            fd.append('action', 'delete_all_jobs');
+            await fetch('index.php?studio_process', { method: 'POST', body: fd });
+
+            currentTrackingJobId = null;
+            const tmLogsWrapper = document.getElementById('task-manager-logs-wrapper');
+            const tmLogs = document.getElementById('task-manager-logs');
+            if (tmLogsWrapper) tmLogsWrapper.style.display = 'none';
+            else if (tmLogs) tmLogs.style.display = 'none';
+            if (tmLogs) tmLogs.innerText = '';
+            fetchActiveJobs();
+        } catch (err) {
+            console.error((window.CONFIG && window.CONFIG.translations && window.CONFIG.translations['js.task_manager.erreur_deletejob'] || "Erreur deleteAllJobs"), err);
+        }
+    };
+
     window.fetchActiveJobs = fetchActiveJobs;
 
     document.addEventListener('DOMContentLoaded', startGlobalTaskTracking);
