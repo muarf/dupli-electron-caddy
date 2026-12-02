@@ -315,7 +315,7 @@ $photocopieur_checked = 'checked';
                         <label class="control-label"><i class="fa fa-cogs"></i> <?php _e('tirage_multimachines.options'); ?></label>
                         <div class="checkbox-inline" style="margin-right: 20px;">
                             <label for="rv_<?= $index ?>_0">
-                                <input name="machines[<?= $index ?>][brochures][0][rv]" value="oui" type="checkbox" onchange="calculateTotalPrice()" id="rv_<?= $index ?>_0">
+                                <input name="machines[<?= $index ?>][brochures][0][rv]" value="oui" type="checkbox" onchange="updateTotalFeuillesForMachine(<?= $index ?>); calculateTotalPrice()" id="rv_<?= $index ?>_0">
                                 <i class="fa fa-files-o"></i> <?php _e('tirage_multimachines.recto_verso'); ?>
                             </label>
                         </div>

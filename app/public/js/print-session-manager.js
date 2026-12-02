@@ -14,6 +14,7 @@ class PrintSessionManager {
         this.processedJobIds = new Set(); // Pour éviter les doublons de notifications
         this.lastJobData = new Map(); // Stocker dernières données pour comparaison
         this.analyzingJobIds = new Set(); // Verrou d'analyse par job pour éviter les appels concurrents
+        this.completedAnalysisKeys = new Set(); // Jobs déjà analysés avec succès après fin du spooling
         this.isRegenerating = false; // Verrou global pour la boucle de régénération des thumbnails
 
         console.log('[PrintSessionManager] Initialized', {
@@ -56,15 +57,28 @@ class PrintSessionManager {
     }
 
     /**
+     * Détermine si le statut indique que le job est encore en cours de spooling
+     */
+    isSpoolingStatus(status) {
+        if (status === null || status === undefined) return false;
+        const num = Number(status);
+        if (!Number.isNaN(num)) {
+            return (num & 8) !== 0; // JOB_STATUS_SPOOLING = 0x0008
+        }
+        return String(status).toLowerCase().includes('spool');
+    }
+
+    /**
      * Programmer une réanalyse après délai pour mettre à jour les valeurs analysées
      */
-    scheduleReanalysis(jobId, dbId = null) {
+    scheduleReanalysis(jobId, dbId = null, statusAtSchedule = null) {
         const delayMs = 2000; // 2 secondes après détection pour laisser le spooler finir d'écrire
         
         setTimeout(async () => {
             try {
                 // Convertir en nombre pour le C++
                 const numericJobId = parseInt(jobId, 10);
+                const analysisKey = String(dbId || numericJobId);
                 if (this.analyzingJobIds.has(numericJobId)) {
                     console.log('[PrintSessionManager] Réanalyse déjà en cours pour job:', numericJobId);
                     return;
@@ -83,24 +97,41 @@ class PrintSessionManager {
                             const jobData = this.lastJobData.get(jobId) || {};
                             const printerName = jobData.PrinterName || jobData.printerName || '';
                             
-                            // Mettre à jour la DB avec les valeurs analysées
+                            // Mettre à jour la DB avec les valeurs analysées (sans écraser par des valeurs partielles)
                             const postBody = {
                                 action: 'update_job_analysis',
                                 id: dbId,
                                 job_id: numericJobId,
-                                printer_name: printerName,
-                                thumbnail_url: result.thumbnailUrl || '',
-                                fill_rate: result.fillRate || 0,
-                                is_grayscale: result.isGrayscale,
-                                total_pages: result.totalPages || 0,
-                                is_duplex: result.isDuplex,
-                                paper_size: result.paperSize || ''
+                                printer_name: printerName
                             };
+                            if (result.thumbnailUrl) {
+                                postBody.thumbnail_url = result.thumbnailUrl;
+                            }
+                            if (typeof result.fillRate === 'number' && result.fillRate > 0) {
+                                postBody.fill_rate = result.fillRate;
+                            }
+                            if (result.totalPages > 0) {
+                                postBody.total_pages = result.totalPages;
+                            }
+                            if (result.isGrayscale !== undefined && (result.conversionSucceeded !== false || !this.completedAnalysisKeys.has(analysisKey))) {
+                                postBody.is_grayscale = result.isGrayscale;
+                            }
+                            if (result.isDuplex !== undefined) {
+                                postBody.is_duplex = result.isDuplex;
+                            }
+                            if (result.paperSize) {
+                                postBody.paper_size = result.paperSize;
+                            }
+
                             await fetch('?check_print_jobs', {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify(postBody)
                             });
+
+                            if (result.thumbnailUrl && !this.isSpoolingStatus(statusAtSchedule)) {
+                                this.completedAnalysisKeys.add(analysisKey);
+                            }
                             
                             console.log('[PrintSessionManager] DB mise à jour pour job:', numericJobId, result.totalPages, 'pages');
 
@@ -176,18 +207,27 @@ class PrintSessionManager {
                         console.log(`[PrintSessionManager] Résultat IPC pour job ${jobId}:`, analysisResult);
 
                         if (analysisResult && analysisResult.success) {
-                            // Mettre à jour en base avec toutes les données
+                            // Mettre à jour en base avec les données valides uniquement
+                            const regenBody = {
+                                action: 'update_job_analysis',
+                                id: job.id
+                            };
+                            if (analysisResult.thumbnailUrl) {
+                                regenBody.thumbnail_url = analysisResult.thumbnailUrl;
+                            }
+                            if (typeof analysisResult.fillRate === 'number' && analysisResult.fillRate > 0) {
+                                regenBody.fill_rate = analysisResult.fillRate;
+                            }
+                            if (analysisResult.isGrayscale !== undefined && analysisResult.conversionSucceeded !== false) {
+                                regenBody.is_grayscale = analysisResult.isGrayscale;
+                            }
+                            if (analysisResult.totalPages > 0) {
+                                regenBody.total_pages = analysisResult.totalPages;
+                            }
                             await fetch('?check_print_jobs', {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                    action: 'update_job_analysis',
-                                    id: job.id,
-                                    thumbnail_url: analysisResult.thumbnailUrl,
-                                    fill_rate: analysisResult.fillRate,
-                                    is_grayscale: analysisResult.isGrayscale,
-                                    total_pages: analysisResult.totalPages
-                                })
+                                body: JSON.stringify(regenBody)
                             });
                             regenerated++;
                             console.log(`[PrintSessionManager] Job ${jobId} réanalysé: fillRate=${analysisResult.fillRate?.toFixed(1)}%`);
@@ -317,13 +357,16 @@ class PrintSessionManager {
             console.log('[PrintSessionManager] Notification sent:', result);
             const dbId = (result && result.id) ? result.id : null;
             if (jobId) {
-                // Programmer réanalyse avec l'identifiant DB unique
-                this.scheduleReanalysis(jobId, dbId);
+                const analysisKey = String(dbId || jobId);
+                if (!this.completedAnalysisKeys.has(analysisKey)) {
+                    // Programmer réanalyse avec l'identifiant DB unique
+                    this.scheduleReanalysis(jobId, dbId, currentStatus);
+                }
             }
         } catch (e) {
             console.error('[PrintSessionManager] Error sending notification:', e);
-            if (jobId) {
-                this.scheduleReanalysis(jobId);
+            if (jobId && !this.completedAnalysisKeys.has(String(jobId))) {
+                this.scheduleReanalysis(jobId, null, currentStatus);
             }
         }
 

@@ -375,28 +375,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Corriger: (bool)'false' = true en PHP, il faut utiliser filter_var
                 $isGrayscaleRaw = $input['is_grayscale'] ?? null;
                 $isGrayscale = $isGrayscaleRaw !== null && $isGrayscaleRaw !== false && $isGrayscaleRaw !== 'false' && $isGrayscaleRaw !== '0' && $isGrayscaleRaw !== 0;
+
+                $currentJob = $db->selectOne(
+                    "SELECT id, total_pages, fill_rate, thumbnail_url, color_mode FROM print_jobs WHERE id = ?",
+                    [$targetId]
+                );
+                $hasExistingThumb = !empty($currentJob['thumbnail_url'] ?? '');
+                $hasFreshThumb = !empty($thumbnailUrl);
+                $currentFillRate = floatval($currentJob['fill_rate'] ?? 0);
+                $currentColorMode = $currentJob['color_mode'] ?? '';
                 
                 // Construire la requête dynamiquement
                 $updates = [];
                 $params = [];
                 
-                if (!empty($thumbnailUrl)) {
+                if ($hasFreshThumb) {
                     $updates[] = "thumbnail_url = ?";
                     $params[] = $thumbnailUrl;
                 }
-                if ($fillRate !== null) {
+                if ($fillRate !== null && $fillRate > 0 && ($hasFreshThumb || !$hasExistingThumb || $currentFillRate <= 0)) {
                     $updates[] = "fill_rate = ?";
                     $params[] = $fillRate;
                 }
-                if ($isGrayscaleRaw !== null) {
+                if ($isGrayscaleRaw !== null && ($hasFreshThumb || !$hasExistingThumb || empty($currentColorMode) || $currentColorMode === 'unknown')) {
                     $colorMode = !$isGrayscale ? 'Color' : 'Monochrome';
                     error_log("[update_job_analysis] is_grayscale raw=" . var_export($isGrayscaleRaw, true) . " -> color_mode=" . $colorMode);
                     $updates[] = "color_mode = ?";
                     $params[] = $colorMode;
                 }
                 if (isset($input['total_pages']) && intval($input['total_pages']) > 0) {
-                    $updates[] = "total_pages = ?";
-                    $params[] = intval($input['total_pages']);
+                    $newTotalPages = intval($input['total_pages']);
+                    $updates[] = "total_pages = CASE WHEN CAST(? AS INTEGER) > COALESCE(CAST(total_pages AS INTEGER), 0) THEN CAST(? AS INTEGER) ELSE total_pages END";
+                    $params[] = $newTotalPages;
+                    $params[] = $newTotalPages;
                 }
                 if (isset($input['is_duplex'])) {
                     $updates[] = "duplex = ?";

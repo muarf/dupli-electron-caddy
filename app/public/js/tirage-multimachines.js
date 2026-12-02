@@ -703,6 +703,7 @@
       }
 
     } else if (typeRadio.value === 'photocopieur') {
+      updateTotalFeuillesForMachine(machineIndex);
       var brochures = machineElement.querySelectorAll('.brochure-item');
       var totalExemplaires = 0;
 
@@ -900,15 +901,15 @@
         var sheetsParCopie = rv ? Math.ceil(pagesParCopie / 2) : pagesParCopie;
 
         var totalSheetsPaper = nbExemplaires * sheetsParCopie;
-        var totalPagesEncre = nbExemplaires * pagesParCopie;
+        var brochurePagesEncre = nbExemplaires * pagesParCopie;
 
-        var coutEncreBrochure = totalPagesEncre * prixEncre;
+        var coutEncreBrochure = brochurePagesEncre * prixEncre;
         var coutPapierBrochure = feuilles_payees ? 0 : (totalSheetsPaper * prixPapier);
 
         prixPapierMoyen += prixPapier;
         prixEncreMoyen += prixEncre;
         totalPages += totalSheetsPaper;
-        totalPagesEncre += totalPagesEncre;
+        totalPagesEncre += brochurePagesEncre;
         coutEncreTotal += coutEncreBrochure;
         coutPapierTotal += coutPapierBrochure;
 
@@ -1324,6 +1325,7 @@
   window.toggleSaisieMode = toggleSaisieMode;
   window.toggleMachineType = toggleMachineType;
   window.updateTotalFeuilles = updateTotalFeuilles;
+  window.updateTotalFeuillesForMachine = updateTotalFeuillesForMachine;
   window.updatePaymentAmount = updatePaymentAmount;
   window.updateDuplicopieurCounters = updateDuplicopieurCounters;
   window.loadTamboursForDuplicopieur = loadTamboursForDuplicopieur;

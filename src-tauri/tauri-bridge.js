@@ -279,6 +279,7 @@
       let thumbnailUrl = null;
       let totalPages = res.totalPages || 0;
       let pages = [];
+      let conversionSucceeded = false;
 
       try {
         const phpBase = window.location.origin.includes('8000') ? '' : 'http://127.0.0.1:8000';
@@ -293,6 +294,7 @@
             if (resp.ok) {
               const data = await resp.json();
               if (data && data.success) {
+                conversionSucceeded = true;
                 // PHP retourne base_url avec le port hardcodé 8001 — on construit l'URL relative à la place
                 thumbnailUrl = `/thumbnails/${targetDirId}/page_0.png?t=${Date.now()}`;
                 if (data.page_count && data.page_count > 0) {
@@ -385,7 +387,7 @@
       let pageCount = pages.length || totalPages;
       let analyzedCount = 0;
 
-      if (pageCount > 0) {
+      if (conversionSucceeded && pageCount > 0) {
         const baseUrl = window.location.origin.includes('8000') ? '' : 'http://127.0.0.1:8000';
         for (let i = 0; i < pageCount; i++) {
           const fullImageUrl = `${baseUrl}/thumbnails/${targetDirId}/page_${i}.png?t=${Date.now()}`;
@@ -398,9 +400,9 @@
         }
       }
 
-      const calculatedFillRate = analyzedCount > 0 ? (totalFillRate / analyzedCount) : 0;
+      const calculatedFillRate = (conversionSucceeded && analyzedCount > 0) ? (totalFillRate / analyzedCount) : null;
       let finalIsGrayscale = res.isGrayscale;
-      if (!res.isGrayscale && analyzedCount > 0) {
+      if (conversionSucceeded && !res.isGrayscale && analyzedCount > 0) {
         // Seulement si des pages ont été analysées avec succès, affiner la détection
         finalIsGrayscale = !foundRealColor;
       }
@@ -409,13 +411,14 @@
 
       // 3. Retourner le format attendu par print-session-manager.js
       return {
-        success:      isSuccess,
-        isGrayscale:  finalIsGrayscale,     // depuis DEVMODE.dmColor + analyse pixels
-        isDuplex:     res.isDuplex,          // depuis DEVMODE.dmDuplex
-        paperSize:    res.paperSize,         // depuis DEVMODE.dmPaperSize
-        fillRate:     calculatedFillRate,    // moyenne calculée pixel-by-pixel via canvas
-        thumbnailUrl: thumbnailUrl,          // null si aucune conversion n'a réussi
-        totalPages:   totalPages,
+        success:             isSuccess,
+        conversionSucceeded: conversionSucceeded,
+        isGrayscale:         finalIsGrayscale,     // depuis DEVMODE.dmColor + analyse pixels
+        isDuplex:            res.isDuplex,          // depuis DEVMODE.dmDuplex
+        paperSize:           res.paperSize,         // depuis DEVMODE.dmPaperSize
+        fillRate:            calculatedFillRate,    // moyenne calculée pixel-by-pixel via canvas (null si échec conversion)
+        thumbnailUrl:        thumbnailUrl,          // null si aucune conversion n'a réussi
+        totalPages:          totalPages,
       };
     },
 

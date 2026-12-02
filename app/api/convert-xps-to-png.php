@@ -60,10 +60,11 @@ $spoolDir = getenv('DUPLICATOR_SPOOL_PATH') ?: 'C:\\Windows\\System32\\spool\\PR
 // Fonction pour lire le Job ID depuis un fichier SHD
 function readJobIdFromShd($shdPath)
 {
-    if (!file_exists($shdPath) || filesize($shdPath) < 16) {
+    $size = @filesize($shdPath);
+    if (!file_exists($shdPath) || $size === false || $size < 16) {
         return 0;
     }
-    $handle = fopen($shdPath, 'rb');
+    $handle = @fopen($shdPath, 'rb');
     if (!$handle)
         return 0;
     $data = fread($handle, 16);

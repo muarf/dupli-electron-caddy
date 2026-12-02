@@ -31,6 +31,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Lire les données JSON
 $input = file_get_contents('php://input');
+if (empty($input) && PHP_SAPI === 'cli') {
+    $input = file_get_contents('php://stdin');
+}
 $data = json_decode($input, true);
 
 if (json_last_error() !== JSON_ERROR_NONE) {
@@ -58,6 +61,7 @@ $data['size'] = max(0, intval($data['size'] ?? 0));
 
 try {
     // Inclure les fichiers nécessaires
+    require_once(__DIR__ . '/../controler/conf.php');
     require_once(__DIR__ . '/../controler/functions/database.php');
     require_once(__DIR__ . '/../controler/functions/utilities.php');
     require_once(__DIR__ . '/../controler/functions/i18n.php');
@@ -222,6 +226,7 @@ try {
         );
     }
     
+    $insertedId = 0;
     if ($existingJobId) {
         // UPDATE si le job existe déjà (met à jour le timestamp pour le maintenir actif dans le polling)
         $db->execute("
@@ -265,7 +270,7 @@ try {
         ]);
     } else {
         // INSERT nouveau job
-        $db->execute("
+        $insertedId = $db->insert("
             INSERT INTO print_jobs 
             (job_id, job_uuid, document, document_full_path, document_display_name, owner, printer_name, status, pages_printed, total_pages, size, time_submitted, event_type, timestamp, fill_rate, color_mode, duplex, thumbnail_url, paper_size, copies)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -302,7 +307,7 @@ try {
         $data['status']
     ));
 
-    $actualId = $existingJobId ? intval($existingJobId['id']) : intval($db->lastInsertId());
+    $actualId = $existingJobId ? intval($existingJobId['id']) : intval($insertedId);
 
     // Réponse de succès
     http_response_code(200);
