@@ -1,6 +1,6 @@
 {
   "name": "duplicator",
-  "version": "1.5.69",
+  "version": "1.5.70",
   "scripts": {
     "download-caddy": "node scripts/download-caddy.js",
     "download-binaries": "node scripts/download-binaries.js",
