@@ -168,9 +168,9 @@ jobs:
           node-version: '18'
           cache: 'npm'
 
-      - name: Update package.json version
+      - name: Update package.json and tauri.conf.json for Main
         run: |
-          echo "Mise à jour de package.json avec la version du tag..."
+          echo "Mise à jour de package.json et tauri.conf.json avec la version du tag..."
           VERSION="${{ needs.get-tag.outputs.version }}"
           echo "Version extraite: $VERSION"
 
@@ -178,8 +178,22 @@ jobs:
             const fs = require('fs');
             const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
             packageJson.version = '$VERSION';
+            packageJson.name = 'duplicator';
+            packageJson.productName = 'Duplicator';
             fs.writeFileSync('package.json', JSON.stringify(packageJson, null, 2) + '\n');
             console.log('✅ package.json mis à jour vers version', '$VERSION');
+
+            const tauriPath = 'src-tauri/tauri.conf.json';
+            const tauriConf = JSON.parse(fs.readFileSync(tauriPath, 'utf8'));
+            tauriConf.version = '$VERSION'.split('-')[0];
+            tauriConf.productName = 'Duplicator';
+            if (tauriConf.plugins && tauriConf.plugins.updater) {
+              tauriConf.plugins.updater.endpoints = [
+                'https://raw.githubusercontent.com/muarf/dupli-electron-caddy/main/updater/latest.json'
+              ];
+            }
+            fs.writeFileSync(tauriPath, JSON.stringify(tauriConf, null, 2) + '\n');
+            console.log('✅ tauri.conf.json mis à jour vers version', tauriConf.version);
           "
 
           grep '\"version\"' package.json
@@ -275,9 +289,9 @@ jobs:
           node-version: '18'
           cache: 'npm'
 
-      - name: Update package.json version
+      - name: Update package.json and tauri.conf.json for Main
         run: |
-          echo "Mise à jour de package.json avec la version du tag..."
+          echo "Mise à jour de package.json et tauri.conf.json avec la version du tag..."
           $VERSION = '${{ needs.get-tag.outputs.version }}'
           echo "Version extraite: $VERSION"
 
@@ -285,8 +299,22 @@ jobs:
             const fs = require('fs');
             const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
             packageJson.version = '${{ needs.get-tag.outputs.version }}';
+            packageJson.name = 'duplicator';
+            packageJson.productName = 'Duplicator';
             fs.writeFileSync('package.json', JSON.stringify(packageJson, null, 2) + '\n');
             console.log('✅ package.json mis à jour vers version', '${{ needs.get-tag.outputs.version }}');
+
+            const tauriPath = 'src-tauri/tauri.conf.json';
+            const tauriConf = JSON.parse(fs.readFileSync(tauriPath, 'utf8'));
+            tauriConf.version = '${{ needs.get-tag.outputs.version }}'.split('-')[0];
+            tauriConf.productName = 'Duplicator';
+            if (tauriConf.plugins && tauriConf.plugins.updater) {
+              tauriConf.plugins.updater.endpoints = [
+                'https://raw.githubusercontent.com/muarf/dupli-electron-caddy/main/updater/latest.json'
+              ];
+            }
+            fs.writeFileSync(tauriPath, JSON.stringify(tauriConf, null, 2) + '\n');
+            console.log('✅ tauri.conf.json mis à jour vers version', tauriConf.version);
           "
 
           Get-Content package.json | Select-String '"version"'

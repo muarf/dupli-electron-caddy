@@ -1,5 +1,5 @@
 {
-  "name": "dupli-tauri-alpha",
+  "name": "duplicator",
   "version": "1.5.69",
   "scripts": {
     "download-caddy": "node scripts/download-caddy.js",
@@ -56,5 +56,5 @@
     "pdfkit": "^0.17.2",
     "sharp": "^0.33.3"
   },
-  "productName": "Duplicator Alpha"
+  "productName": "Duplicator"
 }
